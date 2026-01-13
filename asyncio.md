@@ -64,9 +64,56 @@ asyncio.run(result)  # python3.7后这样写，就是封装了loop = asyncio.get
 
 ```
 
+### 1.2.2 await关键字
+await + 可等待的对象（协程对象， Future， Task对象 -> io等待）
+示例1：
+```
+import asyncio
+
+async def func():
+    print("hello world")
+    response = await asyncio.sleep(1)
+    print("结束", response)
+
+asyncio.run(func())
+```
+示例2：
+```
+async def others():
+    print("start")
+    await asyncio.sleep(2)
+    print("end")
+    return "返回值"
+
+async def func():
+    print("执行协程函数内部代码")
+    # 遇到I0操作挂起当前协程(任务)，等I0操作完成之后再继续往下执行。当前协程挂起时，事件循环可以去执行其他协程(任务)。
+    response = await others()
+    print("IO请求结束，结果为：", response)
 
 
+asyncio.run(func())
+```
+示例3：
+```
+async def others():
+    print("start")
+    await asyncio.sleep(2)
+    print("end")
+    return "返回值"
 
+async def func():
+    print("执行协程函数内部代码")
+    # 遇到I0操作挂起当前协程(任务)，等I0操作完成之后再继续往下执行。当前协程挂起时，事件循环可以去执行其他协程(任务)。
+    response1 = await others()
+    print("IO请求结束，结果为：", response1)
+
+    response2 = await others()
+    print("IO请求结束，结果为：", response2)
+
+
+asyncio.run(func())
+```
 
 
 
