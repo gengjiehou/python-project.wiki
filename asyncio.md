@@ -40,6 +40,30 @@ loop.run_until_complete(asyncio.wait(tasks))
 理解为一个死循环，去检测并执行某些代码
 <img width="797" height="486" alt="image" src="https://github.com/user-attachments/assets/62484330-c945-4c59-aae4-7523b0745626" />
 
+### 1.2.2 快速上手
+协程函数，定义函数时候，async def 函数名
+协程对象，执行 协程函数() 得到的协程对象
+```
+import asyncio
+
+# 定义一个协程函数
+async def fun():
+    print("hell0 world")
+
+
+result = fun()  # 注意：协程函数创建的协程对象，函数内部代码不会执行。 当成一个任务
+
+
+# 执行代码是在事件循环中执行
+# 如果像哟啊运行协程函数内部代码，必须要将协程对象交给事件循环处理
+# loop = asyncio.get_event_loop()
+# loop.run_until_complete(result)
+
+asyncio.run(result)  # python3.7后这样写，就是封装了loop = asyncio.get_event_loop()  loop.run_until_complete(result)
+                    
+
+```
+
 
 
 
