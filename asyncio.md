@@ -28,3 +28,21 @@ tasks = [
 loop = asyncio.get_event_loop()
 loop.run_until_complete(asyncio.wait(tasks))
 ```
+
+## 1.1协程意义
+在一个线程中如果遇到IO等待时间，线程不会傻傻等，利用空闲的时候再去干点其他事。
+<img width="848" height="768" alt="image" src="https://github.com/user-attachments/assets/f036f5a3-9c3b-40c4-99ae-fa16740efae6" />
+
+<img width="796" height="884" alt="image" src="https://github.com/user-attachments/assets/7aa9c1f8-9e76-4e87-82f5-6f841deaba61" />
+
+## 1.2异步编程
+### 1.2.1 事件循环
+理解为一个死循环，去检测并执行某些代码
+<img width="797" height="486" alt="image" src="https://github.com/user-attachments/assets/62484330-c945-4c59-aae4-7523b0745626" />
+
+
+
+
+
+
+
